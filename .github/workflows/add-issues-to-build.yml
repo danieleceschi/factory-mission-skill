@@ -1,0 +1,20 @@
+name: Add issues to Build project
+
+on:
+  issues:
+    types:
+      - opened
+
+permissions: {}
+
+jobs:
+  add-to-project:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Add issue to Build
+        env:
+          GH_TOKEN: ${{ secrets.PROJECTS_TOKEN }}
+          ISSUE_URL: ${{ github.event.issue.html_url }}
+        # Build's Item added to project workflow sets the initial status.
+        run: gh project item-add 1 --owner danieleceschi --url "$ISSUE_URL"
